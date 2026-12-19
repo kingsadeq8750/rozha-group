@@ -10,6 +10,7 @@ import {
   Search,
   LogOut,
   ShieldCheck,
+  Store,
   UserCircle,
 } from "lucide-react";
 import { useCart } from "@/components/providers/CartProvider";
@@ -85,7 +86,16 @@ export function Navbar() {
                   className="hidden sm:flex items-center gap-1 text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1.5 rounded-lg hover:bg-brand-100"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  پنل مدیریت
+                  مدیریت
+                </Link>
+              )}
+              {role === "SELLER" && (
+                <Link
+                  href="/seller"
+                  className="hidden sm:flex items-center gap-1 text-xs font-bold text-green-700 bg-green-50 px-2.5 py-1.5 rounded-lg hover:bg-green-100"
+                >
+                  <Store className="w-3.5 h-3.5" />
+                  پنل فروشنده
                 </Link>
               )}
               <Link
