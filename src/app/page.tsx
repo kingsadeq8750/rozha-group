@@ -1,6 +1,4 @@
-cd ~/app
 
-cat > src/app/page.tsx << 'EOF'
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { Navbar } from "@/components/layout/Navbar";
@@ -173,4 +171,3 @@ export default async function HomePage() {
     </main>
   );
 }
-EOF
