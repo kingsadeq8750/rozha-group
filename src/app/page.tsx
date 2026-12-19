@@ -1,23 +1,10 @@
-
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { Navbar } from "@/components/layout/Navbar";
-import { Sparkles, ShieldCheck, Truck, Star } from "lucide-react";
+import { ProductCard } from "@/components/product/ProductCard";
+import { Sparkles, ShieldCheck, Truck } from "lucide-react";
 
 export const instant = false;
-
-type ProductItem = {
-  id: string;
-  name: string;
-  slug: string;
-  thumbnail: string;
-  price: number;
-  discountPrice: number | null;
-  discountPercent: number;
-  rating: number;
-  ratingCount: number;
-  brand: { name: string } | null;
-};
 
 const fallbackCategories = [
   { name: "مراقبت از پوست", slug: "skin-care", icon: "✨" },
@@ -30,7 +17,7 @@ const fallbackCategories = [
 
 export default async function HomePage() {
   let categories: { id: string; name: string; slug: string; icon: string | null }[] = [];
-  let products: ProductItem[] = [];
+  let products: Awaited<ReturnType<typeof prisma.product.findMany>> = [];
 
   try {
     const [cats, prods] = await Promise.all([
@@ -44,21 +31,12 @@ export default async function HomePage() {
         where: { isActive: true },
         orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
         take: 8,
-        select: {
-          id: true,
-          name: true,
-          slug: true,
-          thumbnail: true,
-          price: true,
-          discountPrice: true,
-          discountPercent: true,
-          rating: true,
-          ratingCount: true,
-          brand: { select: { name: true } },
-        },
+        include: { brand: { select: { name: true } } },
       }),
     ]);
-    categories = cats.length ? cats : fallbackCategories.map((c) => ({ ...c, id: c.slug }));
+    categories = cats.length
+      ? cats
+      : fallbackCategories.map((c) => ({ ...c, id: c.slug }));
     products = prods;
   } catch {
     categories = fallbackCategories.map((c) => ({ ...c, id: c.slug }));
@@ -85,7 +63,9 @@ export default async function HomePage() {
       </section>
 
       <section className="max-w-6xl mx-auto px-4 py-4">
-        <h3 className="font-bold text-gray-800 mb-3 text-sm sm:text-base">دسته‌بندی‌ها</h3>
+        <h3 className="font-bold text-gray-800 mb-3 text-sm sm:text-base">
+          دسته‌بندی‌ها
+        </h3>
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
           {categories.map((cat) => (
             <Link
@@ -109,7 +89,9 @@ export default async function HomePage() {
           <h3 className="font-bold text-gray-800 text-sm sm:text-base">
             پیشنهادهای ویژه روژا
           </h3>
-          <span className="text-xs text-brand-600 font-medium">جدیدترین‌ها</span>
+          <Link href="/search?q=" className="text-xs text-brand-600 font-medium hover:underline">
+            مشاهده همه
+          </Link>
         </div>
 
         {products.length === 0 ? (
@@ -118,47 +100,9 @@ export default async function HomePage() {
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-            {products.map((p) => {
-              const finalPrice = p.discountPrice ?? p.price;
-              return (
-                <Link
-                  key={p.id}
-                  href={`/product/${p.slug}`}
-                  className="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-200 transition group"
-                >
-                  <div className="aspect-square bg-gray-50 overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={p.thumbnail}
-                      alt={p.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                    />
-                  </div>
-                  <div className="p-3 space-y-1.5">
-                    <div className="text-[10px] text-gray-400">{p.brand?.name || "روژا"}</div>
-                    <div className="text-xs font-bold text-gray-800 line-clamp-2 leading-relaxed h-9">
-                      {p.name}
-                    </div>
-                    <div className="flex items-center gap-1 text-[10px] text-amber-500">
-                      <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                      <span>{p.rating.toFixed(1)}</span>
-                      <span className="text-gray-400">({p.ratingCount})</span>
-                    </div>
-                    <div className="pt-1 flex items-center justify-between">
-                      <div className="text-sm font-extrabold text-brand-600">
-                        {finalPrice.toLocaleString("fa-IR")}
-                        <span className="text-[10px] font-normal mr-1">تومان</span>
-                      </div>
-                      {p.discountPercent > 0 && (
-                        <span className="text-[10px] font-bold bg-red-100 text-red-600 px-1.5 py-0.5 rounded-md">
-                          {p.discountPercent}٪
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
+            {products.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
           </div>
         )}
       </section>
@@ -190,7 +134,7 @@ export default async function HomePage() {
       </section>
 
       <footer className="border-t border-gray-200 py-6 text-center text-[11px] text-gray-400">
-        © 2026 روژا گروپ — فاز ۲ (احراز هویت و پنل‌ها) ✅
+        © {new Date().getFullYear()} روژا گروپ — فاز ۳ (کاتالوگ، سبد، علاقه‌مندی، جستجو) ✅
       </footer>
     </main>
   );

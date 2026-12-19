@@ -1,23 +1,33 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 import {
   ShoppingBag,
   Heart,
   Search,
   LogOut,
-  LayoutDashboard,
   ShieldCheck,
   UserCircle,
 } from "lucide-react";
+import { useCart } from "@/components/providers/CartProvider";
 
 export function Navbar() {
+  const router = useRouter();
   const { data: session, status } = useSession();
+  const { count, isHydrated } = useCart();
+  const [q, setQ] = useState("");
   const role = session?.user?.role;
 
   const roleLabel =
     role === "ADMIN" ? "مدیر" : role === "SELLER" ? "فروشنده" : "کاربر";
+
+  function submitSearch(e: React.FormEvent) {
+    e.preventDefault();
+    if (q.trim()) router.push(`/search?q=${encodeURIComponent(q.trim())}`);
+  }
 
   return (
     <header className="bg-white/95 backdrop-blur border-b border-brand-100 sticky top-0 z-30">
@@ -32,14 +42,16 @@ export function Navbar() {
           </div>
         </Link>
 
-        <div className="flex-1 relative">
+        <form onSubmit={submitSearch} className="flex-1 relative">
           <Search className="w-4 h-4 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2" />
           <input
             type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
             placeholder="جستجوی محصول، برند..."
             className="w-full bg-gray-50 border border-gray-200 rounded-xl pr-9 pl-3 py-2 text-xs sm:text-sm focus:bg-white focus:border-brand-400 outline-none transition"
           />
-        </div>
+        </form>
 
         <nav className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <Link
@@ -56,6 +68,11 @@ export function Navbar() {
             aria-label="سبد خرید"
           >
             <ShoppingBag className="w-5 h-5" />
+            {isHydrated && count > 0 && (
+              <span className="absolute -top-1 -left-1 bg-red-500 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                {count > 99 ? "99+" : count}
+              </span>
+            )}
           </Link>
 
           {status === "loading" ? (
@@ -76,7 +93,9 @@ export function Navbar() {
                 className="flex items-center gap-1.5 text-xs font-medium text-gray-700 bg-gray-50 hover:bg-gray-100 px-2.5 py-1.5 rounded-lg transition"
               >
                 <UserCircle className="w-4 h-4 text-brand-500" />
-                <span className="max-w-[70px] truncate">{session.user.name}</span>
+                <span className="max-w-[70px] truncate hidden sm:inline">
+                  {session.user.name}
+                </span>
                 <span className="text-[9px] bg-brand-100 text-brand-700 px-1.5 py-0.5 rounded-md">
                   {roleLabel}
                 </span>
@@ -85,7 +104,6 @@ export function Navbar() {
                 onClick={() => signOut({ callbackUrl: "/" })}
                 className="p-2 rounded-xl text-red-500 hover:bg-red-50 transition"
                 aria-label="خروج"
-                title="خروج"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -95,7 +113,7 @@ export function Navbar() {
               href="/login"
               className="bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition whitespace-nowrap"
             >
-              ورود / ثبت‌نام
+              ورود
             </Link>
           )}
         </nav>
