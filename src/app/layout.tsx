@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Toaster } from "react-hot-toast";
-import { Providers } from "@/components/providers/Providers";
 import "./globals.css";
 
 export const instant = false;
@@ -36,18 +35,16 @@ export default function RootLayout({
       </head>
       <body>
         <Suspense fallback={null}>
-          <Providers>
-            {children}
-            <Toaster
-              position="top-center"
-              toastOptions={{
-                style: {
-                  fontFamily: "Vazirmatn, sans-serif",
-                  direction: "rtl",
-                },
-              }}
-            />
-          </Providers>
+          {children}
+          <Toaster
+            position="top-center"
+            toastOptions={{
+              style: {
+                fontFamily: "Vazirmatn, sans-serif",
+                direction: "rtl",
+              },
+            }}
+          />
         </Suspense>
       </body>
     </html>
