@@ -90,7 +90,7 @@ export default function HomePage() {
       </section>
 
       <footer className="border-t border-gray-200 py-6 text-center text-xs text-gray-400">
-        © {new Date().getFullYear()} روژا گروپ — فاز ۱ با موفقیت راه‌اندازی شد ✅
+       © 2026 روژا گروپ — فاز ۱ با موفقیت راه‌اندازی شد ✅
       </footer>
     </main>
   );
