@@ -169,7 +169,7 @@ export default async function HomePage() {
        © 2026 روژا گروپ — فاز ۱ با موفقیت راه‌اندازی شد ✅
 =======
       <footer className="border-t border-gray-200 py-6 text-center text-[11px] text-gray-400">
-        © {new Date().getFullYear()} روژا گروپ — فاز ۲ (احراز هویت و پنل‌ها) ✅
+        © 2026 روژا گروپ — فاز ۲ (احراز هویت و پنل‌ها) ✅
 >>>>>>> b439911 (Phase 2: complete auth, register/login, admin/account guards, seed data)
       </footer>
     </main>
