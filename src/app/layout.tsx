@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
 
-export const instant = false;
 
 export const metadata: Metadata = {
   title: {
