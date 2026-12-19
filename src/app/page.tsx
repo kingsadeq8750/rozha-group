@@ -1,3 +1,6 @@
+cd ~/app
+
+cat > src/app/page.tsx << 'EOF'
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { Navbar } from "@/components/layout/Navbar";
@@ -164,12 +167,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-<<<<<<< HEAD
-    
       <footer className="border-t border-gray-200 py-6 text-center text-[11px] text-gray-400">
         © 2026 روژا گروپ — فاز ۲ (احراز هویت و پنل‌ها) ✅
->>>>>>> b439911 (Phase 2: complete auth, register/login, admin/account guards, seed data)
       </footer>
     </main>
   );
 }
+EOF
