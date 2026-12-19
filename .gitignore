@@ -1,0 +1,21 @@
+# Managed by uppbuilder -- version history of your app.
+node_modules/
+.next/
+.env
+.env.*
+.pixi/
+pixi.toml
+pixi.lock
+.vibe/
+*.log
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+# The person's data, never part of a version: Go back / Undo must not roll it back (John 2 Dec 2026).
+*.sqlite*
+*.db
+*.db-*
+uploads/
+# The app's own data folder at the top (John 3 Dec: a build kept its records in data/books.json). Top level only:
+# public/data/ and the like are the page's fixed content and stay in versions.
+/data/
