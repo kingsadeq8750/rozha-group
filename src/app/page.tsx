@@ -6,6 +6,19 @@ import { Sparkles, ShieldCheck, Truck, Star } from "lucide-react";
 
 export const instant = false;
 
+type ProductItem = {
+  id: string;
+  name: string;
+  slug: string;
+  thumbnail: string;
+  price: number;
+  discountPrice: number | null;
+  discountPercent: number;
+  rating: number;
+  ratingCount: number;
+  brand: { name: string } | null;
+};
+
 const fallbackCategories = [
   { name: "مراقبت از پوست", slug: "skin-care", icon: "✨" },
   { name: "آرایش صورت", slug: "makeup", icon: "💄" },
@@ -17,7 +30,7 @@ const fallbackCategories = [
 
 export default async function HomePage() {
   let categories: { id: string; name: string; slug: string; icon: string | null }[] = [];
-  let products: Awaited<ReturnType<typeof prisma.product.findMany>> = [];
+  let products: ProductItem[] = [];
 
   try {
     const [cats, prods] = await Promise.all([
@@ -31,7 +44,18 @@ export default async function HomePage() {
         where: { isActive: true },
         orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
         take: 8,
-        include: { brand: { select: { name: true } } },
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          thumbnail: true,
+          price: true,
+          discountPrice: true,
+          discountPercent: true,
+          rating: true,
+          ratingCount: true,
+          brand: { select: { name: true } },
+        },
       }),
     ]);
     categories = cats.length ? cats : fallbackCategories.map((c) => ({ ...c, id: c.slug }));
