@@ -28,7 +28,7 @@ export function SellerSalesChart({ data }: Props) {
           <YAxis
             tick={{ fontSize: 10, fontFamily: "Vazirmatn" }}
             stroke="#94a3b8"
-            tickFormatter={(v) => {
+            tickFormatter={(v: any) => {
               const num = Number(v ?? 0);
               return num >= 1000 ? `${num / 1000}k` : String(num);
             }}
@@ -41,7 +41,7 @@ export function SellerSalesChart({ data }: Props) {
               border: "1px solid #fce7f3",
               direction: "rtl",
             }}
-            formatter={(value) => {
+            formatter={(value: any) => {
               const raw = Array.isArray(value) ? value[0] : value;
               const num = Number(raw ?? 0);
               const formatted = Number.isFinite(num)
