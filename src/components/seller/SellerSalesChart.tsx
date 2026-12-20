@@ -28,7 +28,10 @@ export function SellerSalesChart({ data }: Props) {
           <YAxis
             tick={{ fontSize: 10, fontFamily: "Vazirmatn" }}
             stroke="#94a3b8"
-            tickFormatter={(v) => (v >= 1000 ? `${v / 1000}k` : String(v))}
+            tickFormatter={(v) => {
+              const num = Number(v ?? 0);
+              return num >= 1000 ? `${num / 1000}k` : String(num);
+            }}
           />
           <Tooltip
             contentStyle={{
@@ -38,10 +41,14 @@ export function SellerSalesChart({ data }: Props) {
               border: "1px solid #fce7f3",
               direction: "rtl",
             }}
-            formatter={(value: unknown) => [
-              `${value.toLocaleString("fa-IR")} تومان`,
-              "فروش",
-            ]}
+            formatter={(value) => {
+              const raw = Array.isArray(value) ? value[0] : value;
+              const num = Number(raw ?? 0);
+              const formatted = Number.isFinite(num)
+                ? num.toLocaleString("fa-IR")
+                : String(raw ?? "");
+              return [`${formatted} تومان`, "فروش"];
+            }}
           />
           <Line
             type="monotone"
