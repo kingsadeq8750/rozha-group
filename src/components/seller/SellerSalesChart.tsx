@@ -38,7 +38,7 @@ export function SellerSalesChart({ data }: Props) {
               border: "1px solid #fce7f3",
               direction: "rtl",
             }}
-            formatter={(value: number) => [
+            formatter={(value: unknown) => [
               `${value.toLocaleString("fa-IR")} تومان`,
               "فروش",
             ]}
